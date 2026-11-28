@@ -25,16 +25,7 @@ namespace IE3_P1.Controllers
             return Ok(students);
         }
 
-        // POST: api/students
-        [HttpPost]
-        public async Task<ActionResult<CreateStudentResponse>> CreateStudent([FromBody] CreateStudentRequest request)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            var created = await _repository.CreateAsync(request);
-            return CreatedAtAction(nameof(GetStudentById), new { id = created.Id }, created);
-        }
+        
 
         // GET: api/students/{id}
         [HttpGet("{id}")]

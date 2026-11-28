@@ -32,10 +32,15 @@ namespace IE3_P1.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // repository returns the full create-enrolment response
-            // (id + studentId/courseId/enrollDate + subjects + student + course)
-            var created = await _repository.CreateAsync(request);
-            return CreatedAtAction(nameof(GetEnrollmentById), new { id = created.Id }, created);
+            try
+            {
+                var created = await _repository.CreateAsync(request);
+                return CreatedAtAction(nameof(GetEnrollmentById), new { id = created.Id }, created);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
 
         // GET: api/enrollments/{id}
