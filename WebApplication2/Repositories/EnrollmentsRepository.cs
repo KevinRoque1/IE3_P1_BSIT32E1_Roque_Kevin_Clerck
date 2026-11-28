@@ -117,8 +117,16 @@ namespace IE3_P1.Repositories
 
         public async Task DeleteAsync(int id)
         {
-            var enrollment = await _context.Enrollments.FindAsync(id);
-            if (enrollment == null) throw new KeyNotFoundException($"Enrollment with Id {id} not found.");
+            // Load the enrolment WITH its subjects so EF can unlink them first
+            var enrollment = await _context.Enrollments
+                .Include(e => e.Subjects)
+                .FirstOrDefaultAsync(e => e.Id == id);
+
+            if (enrollment == null)
+                throw new KeyNotFoundException($"Enrollment with Id {id} not found.");
+
+            // Detach the subjects (the subjects themselves are NOT deleted)
+            enrollment.Subjects.Clear();
 
             _context.Enrollments.Remove(enrollment);
             await _context.SaveChangesAsync();
