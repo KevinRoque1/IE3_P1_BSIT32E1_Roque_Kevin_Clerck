@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using IE3_P1.Data;
 using Microsoft.Extensions.FileProviders;
+using IE3_P1.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,9 +16,14 @@ builder.Services.AddDbContext<SqliteDbContext>(options =>
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+    });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //builder.Services.AddOpenApi();
+builder.Services.AddScoped<IStudentsRepository, StudentsRepository>();
 builder.Services.AddSwaggerGen();
 
 
