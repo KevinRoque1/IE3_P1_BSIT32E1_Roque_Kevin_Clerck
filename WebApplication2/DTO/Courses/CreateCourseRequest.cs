@@ -1,6 +1,23 @@
-namespace IE3_P1.DTO.Courses;
+using System.ComponentModel.DataAnnotations;
 
-public class CreateCourseRequest
+namespace IE3_P1.DTO.Courses
 {
-    // TODO: add properties
+    public class CreateCourseRequest
+    {
+        [Required]
+        [StringLength(10, MinimumLength = 3)]
+        public string Code { get; set; } = default!;
+
+        [Required]
+        [StringLength(200)]
+        public string Title { get; set; } = default!;
+
+        [Required]
+        [StringLength(100)]
+        public string Subject { get; set; } = default!;
+
+        [Required]
+        [Range(0.5, 6.0)]
+        public decimal Credits { get; set; }
+    }
 }
